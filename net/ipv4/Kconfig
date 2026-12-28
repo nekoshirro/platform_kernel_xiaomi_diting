@@ -494,6 +494,19 @@ config TCP_CONG_BIC
 	  increase provides TCP friendliness.
 	  See http://www.csc.ncsu.edu/faculty/rhee/export/bitcp/
 
+config TCP_CONG_ROCCET
+	tristate "ROCCET TCP"
+	default n
+	help
+	  ROCCET TCP congestion control algorithm.
+
+config TCP_CONG_ROCCET_V2
+	tristate "ROCCET v2.1 TCP (Mobile/4G/5G Zero-Yield)"
+	default n
+	help
+	  ROCCET v2.1 TCP congestion control tuned for lowest ping and
+	  aggressive bandwidth utilization across Wi-Fi and cellular networks.
+
 config TCP_CONG_CUBIC
 	tristate "CUBIC TCP"
 	default m
@@ -697,6 +710,9 @@ choice
 	config DEFAULT_BIC
 		bool "Bic" if TCP_CONG_BIC=y
 
+	config DEFAULT_ROCCET_V2
+		bool "ROCCET v2.1" if TCP_CONG_ROCCET_V2=y
+
 	config DEFAULT_CUBIC
 		bool "Cubic" if TCP_CONG_CUBIC=y
 
@@ -741,6 +757,7 @@ config TCP_CONG_CUBIC
 config DEFAULT_TCP_CONG
 	string
 	default "bic" if DEFAULT_BIC
+	default "roccet_v2.1" if DEFAULT_ROCCET_V2
 	default "cubic" if DEFAULT_CUBIC
 	default "htcp" if DEFAULT_HTCP
 	default "hybla" if DEFAULT_HYBLA
